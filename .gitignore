@@ -1,0 +1,6 @@
+# Never upload secrets
+.env
+*.key
+secrets.json
+__pycache__/
+.ipynb_checkpoints/
