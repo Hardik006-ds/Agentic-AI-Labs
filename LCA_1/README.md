@@ -6,7 +6,7 @@ Name: Hardik | Register No: 24215210 | Course: BDA403-6N Agentic AI
 Design and test an AI agent for career guidance and internship recommendations, and compare three
 prompting techniques (zero-shot, role-based, structured).
 
-## What is in the notebook (career_agent.ipynb)
+## What is in the notebook (career_agent.ipynb (Colab) and LCA_1.py (plain Python script))
 - Part A: runs the three prompts through the Gemini API and prints the answers with word counts.
 - Part B: a small agent with the six components from the report.
   - Memory: a Python dictionary (profile, role, skill gaps, plan, feedback)
@@ -18,7 +18,7 @@ prompting techniques (zero-shot, role-based, structured).
 
 ## How to run
 1. Get an API key from aistudio.google.com.
-2. Open career_agent.ipynb in Google Colab.
+2. Open career_agent.ipynb in Google Colab (or run LCA_1.py locally with the GEMINI_API_KEY environment variable set).
 3. Add a Colab Secret named GEMINI_API_KEY and switch on notebook access.
 4. Click Runtime, then Run all.
 

@@ -14,7 +14,7 @@ I used Google Gemini for both labs because the Gemini API key from Google AI Stu
 
 ## Repository structure
 - Agentic_AI_Lab1_Lab2_Report.docx : the Word report for Lab 1 and Lab 2 submitted to the professor.
-- LCA_Unit1_Career_Agent : career guidance agent notebook for the Unit 1 learner-centric activity (prompt comparison and a small agent).
+- LCA_1 : career guidance agent notebook for the Unit 1 learner-centric activity (prompt comparison and a small agent).
 - Lab1_Custom_Assistant : a custom assistant (a Gemini Gem) with a persona and instructions, five test prompts, evaluation and refinement.
 - Lab2_Gemini_Chatbot : a Python chatbot using the Gemini API with single-turn chat, multi-turn chat, memory and error handling.
 
