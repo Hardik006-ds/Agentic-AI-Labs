@@ -6,7 +6,7 @@ Name: Hardik | Register No: 24215210 | Course: BDA403-6N Agentic AI
 Design and test an AI agent for career guidance and internship recommendations, and compare three
 prompting techniques (zero-shot, role-based, structured).
 
-## What is in the notebook (career_agent.ipynb (Colab) and LCA_1.py (plain Python script))
+## What is in the code (career_agent.ipynb for Colab, LCA_1.py as a plain script)
 - Part A: runs the three prompts through the Gemini API and prints the answers with word counts.
 - Part B: a small agent with the six components from the report.
   - Memory: a Python dictionary (profile, role, skill gaps, plan, feedback)
