@@ -11,6 +11,8 @@ Build an AI agent that answers fitness questions using a free API (Groq) and too
 3. `calculate_activity_duration(distance_km, speed_kmph)` returns the time needed.
 
 ## Files
+- `fitness_agent.py`: the same agent as one Python script
+- `DETAILED_GUIDE.md`: detailed step-by-step explanation
 - `fitness_agent.ipynb`: the full notebook (Activities 1 to 6)
 - `architecture.png`: architecture diagram
 - `screenshots/`: output screenshots from Colab
