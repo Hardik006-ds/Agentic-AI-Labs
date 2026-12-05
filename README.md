@@ -17,6 +17,7 @@ I used Google Gemini for both labs because the Gemini API key from Google AI Stu
 - LCA_1 : career guidance agent notebook for the Unit 1 learner-centric activity (prompt comparison and a small agent).
 - LCA_2 : fitness information agent (Groq function calling and Semantic Kernel) with notebook, architecture diagram, screenshots, test results and reflection answers.
 - Lab3_FastAPI_DataScience : Lab 3, a FastAPI service (D2C brand analytics) with custom data science actions, OpenAPI specification, screenshots and reflection.
+- Lab4 : Lab 4 (in progress).
 - Lab1_Custom_Assistant : a custom assistant (a Gemini Gem) with a persona and instructions, five test prompts, evaluation and refinement.
 - Lab2_Gemini_Chatbot : a Python chatbot using the Gemini API with single-turn chat, multi-turn chat, memory and error handling.
 
