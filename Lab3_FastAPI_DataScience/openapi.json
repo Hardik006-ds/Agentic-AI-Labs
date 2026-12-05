@@ -1,0 +1,374 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "D2C Brand Analytics API",
+    "description": "Sales analysis, data quality checks and customer segmentation for an online bottomwear brand.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "summary": "Home",
+        "description": "Welcome message and a list of the available endpoints.",
+        "operationId": "home__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sales-summary": {
+      "get": {
+        "tags": [
+          "Sales analysis"
+        ],
+        "summary": "Sales Summary",
+        "description": "Total revenue, number of orders and average order value (optionally for one city).",
+        "operationId": "sales_summary_sales_summary_get",
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional city filter, e.g. Delhi",
+              "title": "City"
+            },
+            "description": "Optional city filter, e.g. Delhi"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/top-products": {
+      "get": {
+        "tags": [
+          "Sales analysis"
+        ],
+        "summary": "Top Products",
+        "description": "Best-selling products ranked by revenue.",
+        "operationId": "top_products_top_products_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 6,
+              "minimum": 1,
+              "description": "How many products to show (1 to 6)",
+              "default": 3,
+              "title": "Limit"
+            },
+            "description": "How many products to show (1 to 6)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/return-rate": {
+      "get": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Return Rate",
+        "description": "Percentage of orders returned, grouped by size, product, city or payment mode.",
+        "operationId": "return_rate_return_rate_get",
+        "parameters": [
+          {
+            "name": "by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Group by: size, product, city or payment_mode",
+              "default": "size",
+              "title": "By"
+            },
+            "description": "Group by: size, product, city or payment_mode"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/missing-values": {
+      "get": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Missing Values",
+        "description": "Count and percentage of missing values in every column (data quality check).",
+        "operationId": "missing_values_missing_values_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/detect-outliers": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Detect Outliers",
+        "description": "Find unusual values in a column using the IQR method (Q1 - k*IQR to Q3 + k*IQR).",
+        "operationId": "detect_outliers_detect_outliers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OutlierRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/segment-customers": {
+      "post": {
+        "tags": [
+          "Custom actions"
+        ],
+        "summary": "Segment Customers",
+        "description": "Group customers into segments using RFM: Recency (days since last order), Frequency (orders), Monetary (spend).",
+        "operationId": "segment_customers_segment_customers_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SegmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "OutlierRequest": {
+        "properties": {
+          "column": {
+            "type": "string",
+            "title": "Column",
+            "description": "Numeric column: quantity, unit_price, discount_pct or order_value",
+            "examples": [
+              "order_value"
+            ]
+          },
+          "multiplier": {
+            "type": "number",
+            "maximum": 5.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Multiplier",
+            "description": "IQR multiplier (1.5 is standard)",
+            "default": 1.5
+          }
+        },
+        "type": "object",
+        "required": [
+          "column"
+        ],
+        "title": "OutlierRequest"
+      },
+      "SegmentRequest": {
+        "properties": {
+          "loyal_min_orders": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 2.0,
+            "title": "Loyal Min Orders",
+            "description": "Orders needed to count as Loyal",
+            "default": 3
+          },
+          "inactive_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 7.0,
+            "title": "Inactive Days",
+            "description": "Days without an order to count as inactive",
+            "default": 90
+          }
+        },
+        "type": "object",
+        "title": "SegmentRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
