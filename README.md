@@ -1,6 +1,6 @@
 # Agentic AI Labs (BDA403-6N)
 
-This repository holds my laboratory work for the Agentic AI course. New labs are added as separate folders. Labs completed so far: Lab 1 and Lab 2.
+This repository holds my laboratory work for the Agentic AI course. New labs are added as separate folders. Labs completed so far: Lab 1, Lab 2 and Lab 3.
 
 Name: Hardik | Register No: 24215210
 Course: B.Sc. Data Science, CHRIST (Deemed to be University)
@@ -16,6 +16,7 @@ I used Google Gemini for both labs because the Gemini API key from Google AI Stu
 - Agentic_AI_Lab1_Lab2_Report.docx : the Word report for Lab 1 and Lab 2 submitted to the professor.
 - LCA_1 : career guidance agent notebook for the Unit 1 learner-centric activity (prompt comparison and a small agent).
 - LCA_2 : fitness information agent (Groq function calling and Semantic Kernel) with notebook, architecture diagram, screenshots, test results and reflection answers.
+- Lab3_FastAPI_DataScience : Lab 3, a FastAPI service (D2C brand analytics) with custom data science actions, OpenAPI specification, screenshots and reflection.
 - Lab1_Custom_Assistant : a custom assistant (a Gemini Gem) with a persona and instructions, five test prompts, evaluation and refinement.
 - Lab2_Gemini_Chatbot : a Python chatbot using the Gemini API with single-turn chat, multi-turn chat, memory and error handling.
 
