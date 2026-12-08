@@ -1,0 +1,10 @@
+D2C ORDER ANALYSIS REPORT
+=========================
+Orders analysed      : 399
+Total revenue        : Rs 774,336
+Average order value  : Rs 1,940.69
+Top product          : Straight Fit Jeans
+Overall return rate  : 14.8%
+Highest returns      : size 36 (34.1%)
+
+Insight: size 36 is returned far more often than the average, so the size chart for this size should be reviewed.
