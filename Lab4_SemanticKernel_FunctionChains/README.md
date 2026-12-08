@@ -94,6 +94,18 @@ Learning outcomes:
 ## Screenshots
 Execution screenshots are in the `screenshots/` folder.
 
+**1. Registered plugins, individual functions and the cleaning chain**
+
+![Plugins and chain 1](screenshots/01_plugins_and_chain1.png)
+
+**2. Full 5-function chain and the final report**
+
+![Full chain and report](screenshots/02_full_chain_and_report.png)
+
+**3. Manual versus chain, and error handling tests**
+
+![Manual vs chain and error tests](screenshots/03_manual_vs_chain_and_error_tests.png)
+
 ## Repository structure
 ```
 main.py                 runs the demo: single functions, both chains, comparison and error tests
