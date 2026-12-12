@@ -18,6 +18,7 @@ I used Google Gemini for both labs because the Gemini API key from Google AI Stu
 - LCA_2 : fitness information agent (Groq function calling and Semantic Kernel) with notebook, architecture diagram, screenshots, test results and reflection answers.
 - Lab3_FastAPI_DataScience : Lab 3, a FastAPI service (D2C brand analytics) with custom data science actions, OpenAPI specification, screenshots and reflection.
 - Lab4_SemanticKernel_FunctionChains : Lab 4, Semantic Kernel service wrapper with function chains
+- Lab5_AutoGen_ReturnReductionTeam : Lab 5, AutoGen multi-agent group chat (D2C return reduction team) with logs, tests and reflection
 - Lab1_Custom_Assistant : a custom assistant (a Gemini Gem) with a persona and instructions, five test prompts, evaluation and refinement.
 - Lab2_Gemini_Chatbot : a Python chatbot using the Gemini API with single-turn chat, multi-turn chat, memory and error handling.
 
