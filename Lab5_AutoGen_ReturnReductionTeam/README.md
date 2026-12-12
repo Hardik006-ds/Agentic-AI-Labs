@@ -75,7 +75,7 @@ The program picks a free Groq model automatically (it asks Groq which models are
 - Runaway conversations: the 12-message limit and the Reviewer's approval word stop the chat, which also limits API use.
 
 ## Testing and evaluation
-Seven runs cover the five required scenarios. Real results, agent messages and observations are added below after running with the Groq key. Each full conversation is in `logs/`.
+Seven runs cover the five required scenarios (Test 4 has three inputs). Each full conversation is saved in `logs/`.
 
 - Test 1: simple task requiring agent collaboration (size 36).
 - Test 2: complex task across sizes, products and cities.
@@ -83,7 +83,27 @@ Seven runs cover the five required scenarios. Real results, agent messages and o
 - Test 4: invalid or incomplete input (empty, too short, and a size that does not exist).
 - Test 5: conversation termination with a message limit of 4, where a final response is still produced.
 
-(Results section to be filled after the run.)
+### Results (real run with Groq)
+- **Test 1, simple task:** 4 agent messages, 5,985 tokens. The Return Analyst found size 36 at 34.1%, Joggers in size 36 at 60% and Chandigarh at 22.6%. The Advisor gave 3 actions, the Writer wrote the plan, and the Reviewer approved it the first time. Stopped because the Reviewer wrote `APPROVE_PLAN`.
+- **Test 2, complex task:** 8 messages, 14,129 tokens. The Reviewer asked for changes twice. First it said the plan covered only size 36, Wide-Leg Trousers and Chandigarh, not all sizes, products and cities. Then it said the plan still did not cover all products and cities. The Message Writer rewrote the plan each time, and the third version was approved.
+- **Test 3, feedback and refinement:** 6 messages, 8,198 tokens. The Writer's first plan contained numbers that were not in the data brief ("4/8 orders", "16/64 orders"). The Reviewer caught this, listed the problems, and the Writer rewrote the plan using only the brief's numbers. The Reviewer then approved it. The tight limit (customer message under 30 words, no discount or refund) was followed.
+- **Test 4, invalid input:** an empty request, a too-short request ("help") and a size that does not exist (size 99) were all rejected before any agent ran. 0 tokens used, and the message for size 99 listed the valid sizes.
+- **Test 5, termination:** with a limit of 4 messages the chat stopped after the Message Writer's draft (3 agent messages, 4,477 tokens). A final response was still produced and was marked as not reviewed.
+
+### Observations and evaluation
+- The Reviewer created a real feedback loop: it triggered revisions in Tests 2 and 3, and each revision fixed what it asked for.
+- Giving the agents a Python-computed data brief kept most numbers correct. The Reviewer caught invented numbers in Test 3.
+- Role drift: in Test 3 the Return Analyst wrote a customer message, and the Size Advisor only repeated that message instead of giving 3 actions. The Message Writer still produced a correct plan, but a stricter persona would prevent this.
+- Limitation, the Reviewer is also an LLM and can miss things. In Test 2 the approved plan said every other product and city has at least 9% returns, but Cargo Pants (6.9%) and Pune (6.4%) are lower. The brief only listed the top 4 cities, so the Writer generalised. A human check or a Python check of the final numbers would catch this.
+- Cost control worked: invalid input cost nothing, and the message limit and approval word stopped every run.
+
+### Screenshots
+The folder `screenshots/` has the full run in 11 images, in order: Test 1 (01 to 04), Test 2 with its two revision rounds (04 to 06), Test 3 (06 to 08), Test 4 rejections (08 and 09), Test 5 (09 and 10) and the summary of all tests (11).
+
+![Test 2 revision rounds](screenshots/05_test2_revise_rounds.png)
+![Test 3 feedback and refinement](screenshots/07_test3_feedback_revision.png)
+![Test 5 message limit](screenshots/10_test5_limit_final_response.png)
+![Summary](screenshots/11_summary_all_tests.png)
 
 ## Learning outcomes
 - A multi-agent system splits one big job into roles, so each agent has a narrow task and a clear persona.
